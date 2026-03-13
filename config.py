@@ -3,6 +3,11 @@
 import os
 from pathlib import Path
 
+from dotenv import load_dotenv
+
+# Load .env file
+load_dotenv(Path(__file__).parent / ".env")
+
 # Base paths
 PROJECT_DIR = Path(__file__).parent.resolve()
 DATA_DIR = PROJECT_DIR / "data"
@@ -59,7 +64,12 @@ PAGE_TYPE_PATTERNS = {
 # Export
 OUTPUT_FILENAME = "pe_scrape_results.xlsx"
 
-# LLM (for future use)
-ANTHROPIC_API_KEY = os.environ.get("ANTHROPIC_API_KEY", "")
-LLM_MODEL = "claude-sonnet-4-20250514"
-LLM_CONCURRENCY = 5
+# LLM — OpenAI
+OPENAI_API_KEY = os.environ.get("OPENAI_API_KEY", "")
+LLM_MODEL_CLASSIFY = "gpt-4o-mini"     # cheap, fast — page classification
+LLM_MODEL_EXTRACT = "gpt-4o-mini"      # firm-level extraction
+LLM_CONCURRENCY = 5                    # max concurrent API calls
+LLM_MAX_RETRIES = 3
+LLM_RETRY_BASE_DELAY = 2.0             # seconds, doubles each retry
+LLM_MAX_INPUT_CHARS_CLASSIFY = 4000    # text truncation for classification
+LLM_MAX_INPUT_CHARS_EXTRACT = 50000    # text for extraction (~12K tokens)
